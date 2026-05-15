@@ -1,47 +1,49 @@
 <template>
-  <h1>Welcome to My Vue</h1>
-  <div v-if="showModal">
-    <Modal
-      :header="header"
-      :content="content"
-      :theme="theme"
-      @close="showModal = false"
-    />
+  <h1>How Fast You can Catch?</h1>
+  <button @click="start" :disabled="isPlaying">Play</button>
+  <div v-if="isPlaying">
+    <Block :delay="delay" @endGame="endGame" />
   </div>
-  <div v-if="openUniverse">
-    <Modal
-      :header="head"
-      :content="coming"
-      theme="delete"
-      @close="openUniverse = false"
-    />
+  <div v-if="end">
+    <Results :score="score" />
   </div>
-  <button @click="showModal = true">Open Modal</button>
-  <button @click="openUniverse = true">Delete</button>
 </template>
 
 <script>
-import Modal from "./components/AppModal.vue";
+import Block from "./components/Block.vue";
+import Results from "./components/Results.vue";
 export default {
+  name: "app",
+  components: {
+    Block,
+    Results,
+  },
   data() {
     return {
-      header: "Welcome to Vue",
-      content: "it's my vue",
-      theme: "success",
-      showModal: false,
-      openUniverse: false,
-      head: "Alien World",
-      coming: "Welcome area51",
+      isPlaying: false,
+      delay: null,
+      score: 0,
+      end: false,
     };
   },
-  components: {
-    Modal,
+  methods: {
+    start() {
+      this.isPlaying = true;
+      this.delay = 2000 + Math.random() * 5000;
+    },
+    endGame(score) {
+      this.isPlaying = false;
+      this.score = score;
+      this.end = true;
+    },
   },
 };
 </script>
 
-<style scoped>
-h1 {
-  color: brown;
+<style>
+#app {
+  margin-top: 60px;
+  text-align: center;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
 }
 </style>
